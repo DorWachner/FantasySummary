@@ -6,6 +6,7 @@ import { initTable, renderStatus, setMovements, setTeams } from "./tableView.js"
 import { initChart, renderChartStatus, setChartData } from "./chartView.js";
 import { initRoster, openRoster, resetRosters } from "./rosterView.js";
 import { initUpdates, setUpdatesContext, showUpdates } from "./updatesView.js";
+import { initWhatsNew, showWhatsNewOnce } from "./whatsNew.js";
 
 import { setSalesContext, showSales } from "./salesView.js?v=rankings-7";
 import { openNightFirst, setNightContext, shouldOpenNightFirst, showNightWinner } from "./nightWinnerView.js?v=night-4";
@@ -86,6 +87,7 @@ const load = () => {
     })
     .finally(() => {
       document.body.classList.remove("is-booting");
+      showWhatsNewOnce();
       refreshButton.disabled = false;
     });
 };
@@ -133,6 +135,7 @@ initTable({
 initChart();
 initRoster();
 initUpdates();
+initWhatsNew();
 initLightbox();
 showView();
 load();
