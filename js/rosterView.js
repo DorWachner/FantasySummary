@@ -5,7 +5,6 @@ import { escapeHtml, formatNumber, renderTeamAvatar } from "./format.js";
 const SEASON_SPLIT_ID = 0;
 const LAST_7_DAYS_SPLIT_ID = 1;
 const ACTUAL_STATS_SOURCE_ID = 0;
-const LINEUP_ORDER = { starter: 0, bench: 1, injuredReserve: 2 };
 const LINEUP_LABELS = { starter: "פותח", bench: "ספסל", injuredReserve: "פצוע (IR)" };
 
 const dialog = document.getElementById("roster-dialog");
@@ -66,7 +65,7 @@ const renderRoster = (league, team) => {
     .map((entry) => toRosterRow(entry, league.seasonId))
     .sort(
       (first, second) =>
-        LINEUP_ORDER[first.lineupGroup] - LINEUP_ORDER[second.lineupGroup] || second.totalPoints - first.totalPoints
+        second.averagePoints - first.averagePoints || second.totalPoints - first.totalPoints
     );
   dialogBody.innerHTML = `
     <div class="table-scroll">
