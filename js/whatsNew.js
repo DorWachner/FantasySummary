@@ -1,7 +1,10 @@
-// A small "what's new" note, shown once per browser. To announce something new later,
-// change WHATS_NEW_ID and the text in index.html, and everyone sees the note once more.
+// A small "what's new" note, shown once per browser, and only through LAST_DAY (Israel time).
+// To announce something new later, change WHATS_NEW_ID, LAST_DAY and the text in index.html.
 const WHATS_NEW_ID = "roster-by-average";
+const LAST_DAY = "2026-12-01";
 const SEEN_KEY = "whatsNewSeen";
+
+const getTodayInIsrael = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" }).format(new Date());
 
 const dialog = document.getElementById("whats-new-dialog");
 
@@ -14,7 +17,7 @@ const markSeen = () => {
 };
 
 export const showWhatsNewOnce = () => {
-  if (hasSeen() || dialog.open) return;
+  if (getTodayInIsrael() > LAST_DAY || hasSeen() || dialog.open) return;
   markSeen();
   dialog.showModal();
 };
