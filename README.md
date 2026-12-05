@@ -30,7 +30,7 @@ public and ESPN allows cross-origin requests, so no login and no server are need
 **עדכוני שחקנים** (`#updates`)
 
 - **שחקנים חמים**: the 20 free agents with the best average over their last 3 games this season.
-  Candidates are ESPN's top 100 free agents of the last 7 days.
+  Candidates are ESPN's top 100 free agents by total points over the last 7 days and over the last 15 days.
 - **שחקנים קרים**: the 20 rostered players with the worst average over their last 3 games.
 - **עדכוני פציעות**: every injured rostered player with ESPN's expected return date, sortable.
 

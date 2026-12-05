@@ -1,5 +1,5 @@
 import { buildSalesSnapshot } from "./salesSnapshot.js";
-import { fetchSeasonCards, fetchRosteredPlayerCards } from "./espnApi.js?v=night-1";
+import { fetchSeasonCards, fetchRosteredPlayerCards } from "./espnApi.js?v=hot-1";
 const visitorPreview = new URLSearchParams(location.search).get("preview") === "visitor";
 if (!visitorPreview && ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
   // This optional editor exists only in the owner's local checkout.

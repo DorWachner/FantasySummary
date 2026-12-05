@@ -61,13 +61,24 @@ const fetchPlayerCards = (seasonId, playersFilter) =>
 export const fetchRosteredPlayerCards = (seasonId) =>
   fetchPlayerCards(seasonId, { filterStatus: { value: ["ONTEAM"] } });
 
-// The best free agents of the last 7 days: a superset of the best ones over their last 3 games.
-export const fetchFreeAgentCards = (seasonId) =>
+// ESPN applied-total windows: "01" is the last 7 days, "02" the last 15.
+const FREE_AGENT_WINDOWS = ["01", "02"];
+
+const fetchTopFreeAgentCards = (seasonId, window) =>
   fetchPlayerCards(seasonId, {
     filterStatus: { value: ["FREEAGENT", "WAIVERS"] },
     filterActive: { value: true },
     limit: MAX_FREE_AGENTS,
-    sortAppliedStatTotal: { sortAsc: false, sortPriority: 1, value: `01${seasonId}` }
+    sortAppliedStatTotal: { sortAsc: false, sortPriority: 1, value: `${window}${seasonId}` }
+  });
+
+// Candidates for the hot list. ESPN can only sort by total points, so a player with a strong
+// last 3 games but few games this week ranks low on the 7-day total; the 15-day total catches him.
+export const fetchFreeAgentCards = (seasonId) =>
+  Promise.all(FREE_AGENT_WINDOWS.map((window) => fetchTopFreeAgentCards(seasonId, window))).then((lists) => {
+    const byId = new Map();
+    lists.flat().forEach((card) => byId.set(card.player?.id ?? card.id, card));
+    return [...byId.values()];
   });
 export const fetchSeasonCards = (seasonId) =>
   fetch(getLeagueUrl(seasonId, ["kona_player_info"]), {

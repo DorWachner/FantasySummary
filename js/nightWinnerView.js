@@ -1,5 +1,5 @@
 import { TEAMS_WITH_PHOTOS } from "./config.js";
-import { fetchPeriodScores } from "./espnApi.js?v=night-1";
+import { fetchPeriodScores } from "./espnApi.js?v=hot-1";
 import { formatShortDate, getPeriodDate } from "./dates.js";
 import { isSoundOn, playDrumroll, setSoundOn, stopDrumroll } from "./drumroll.js";
 
