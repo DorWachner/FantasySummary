@@ -1,5 +1,5 @@
 import { ESPN_STANDINGS_URL, getCurrentSeasonId, getLeagueUrl } from "./config.js";
-import { fetchLeague, getLatestPeriod } from "./espnApi.js?v=hot-1";
+import { fetchLeague, getLatestPeriod } from "./espnApi.js?v=hot-2";
 import { loadPeriodPoints } from "./history.js";
 import { buildSeasonHistory, getRankMovement, toTeamSummaries } from "./standings.js";
 import { initTable, renderStatus, setMovements, setTeams } from "./tableView.js";
