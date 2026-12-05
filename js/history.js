@@ -1,4 +1,4 @@
-import { fetchPeriodPoints } from "./espnApi.js?v=hot-1";
+import { fetchPeriodPoints } from "./espnApi.js?v=hot-2";
 
 // Completed days, written once a day by the update-history GitHub Action.
 const HISTORY_URL = "data/history.json";

@@ -43,12 +43,17 @@ export const fetchRosters = (seasonId) => fetchJson(getLeagueUrl(seasonId, ["mRo
 const RECENT_PERIODS_WINDOW = 15;
 const MAX_FREE_AGENTS = 100;
 
-const fetchPlayerCards = (seasonId, playersFilter) =>
+// ESPN ignores sortAppliedStatTotal when per-game stats are requested, unless the sorted total
+// is also listed in additionalValue: without it the free agents came back in an arbitrary order.
+const fetchPlayerCards = (seasonId, playersFilter, sortedTotalIds = []) =>
   fetch(getLeagueUrl(seasonId, ["kona_playercard"]), {
     headers: {
       accept: "application/json",
       "x-fantasy-filter": JSON.stringify({
-        players: { ...playersFilter, filterStatsForTopScoringPeriodIds: { value: RECENT_PERIODS_WINDOW } }
+        players: {
+          ...playersFilter,
+          filterStatsForTopScoringPeriodIds: { value: RECENT_PERIODS_WINDOW, additionalValue: sortedTotalIds }
+        }
       })
     }
   }).then((response) => {
@@ -70,7 +75,7 @@ const fetchTopFreeAgentCards = (seasonId, window) =>
     filterActive: { value: true },
     limit: MAX_FREE_AGENTS,
     sortAppliedStatTotal: { sortAsc: false, sortPriority: 1, value: `${window}${seasonId}` }
-  });
+  }, [`${window}${seasonId}`]);
 
 // Candidates for the hot list. ESPN can only sort by total points, so a player with a strong
 // last 3 games but few games this week ranks low on the 7-day total; the 15-day total catches him.
