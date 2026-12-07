@@ -345,14 +345,16 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
 }
 @media (max-width: 720px) {
   .layout:has(:is(#view-sales, #view-kills):not([hidden])) .sidebar { position: static; padding: 6px; justify-content: space-around; }
-  .sidebar a { min-width: 0; overflow-wrap: anywhere; text-align: center; padding: 8px; min-height: 44px; align-content: center; }
+  /* Every tab in one row, however many there are. */
+  .sidebar { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: 2px; padding: 4px; }
+  .sidebar a { min-width: 0; overflow-wrap: normal; text-align: center; padding: 6px 2px; font-size: 14px; line-height: 1.2; min-height: 44px; align-content: center; }
   .layout:has(:is(#view-sales, #view-kills):not([hidden])) main { padding: 16px 10px; }
 }
 #sales-labels { margin-block: 0 16px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; }
 #sales-labels label { display: grid; gap: 3px; margin-bottom: 8px; }
 #sales-labels input { font: inherit; padding: 6px; min-width: 0; }
 @media (max-width: 420px) {
-  .sidebar { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); padding: 6px; }
+  .sidebar a { font-size: 12px; }
 }
 .sales-board-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-bottom: 12px; }
 .sales-board-header h3 { margin: 0; }
