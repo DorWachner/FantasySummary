@@ -1,7 +1,7 @@
 // A small "what's new" note, shown once per browser, and only through LAST_DAY (Israel time).
 // To announce something new later, change WHATS_NEW_ID, LAST_DAY and the text in index.html.
-const WHATS_NEW_ID = "roster-by-average";
-const LAST_DAY = "2026-12-01";
+const WHATS_NEW_ID = "daily-crybaby";
+const LAST_DAY = "2026-12-14";
 const SEEN_KEY = "whatsNewSeen";
 
 const getTodayInIsrael = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" }).format(new Date());
