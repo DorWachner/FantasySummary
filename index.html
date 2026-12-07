@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fantasy Summary</title>
-  <link rel="stylesheet" href="css/styles.css?v=whats-new-2">
+  <link rel="stylesheet" href="css/styles.css?v=crybaby-1">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
-  <script src="js/main.js?v=whats-new-3" type="module"></script>
+  <script src="js/main.js?v=crybaby-1" type="module"></script>
 </head>
 <body class="is-booting">
   <div class="layout">
@@ -16,6 +16,7 @@
       <a href="#night" data-nav="night">המנג'ר של הלילה</a>
       <a href="#sales" data-nav="sales">טבלת מכירות</a>
       <a href="#kills" data-nav="kills">טבלת הריגות</a>
+      <a href="#crybaby" data-nav="crybaby">הבכיין היומי</a>
       <a href="#updates" data-nav="updates">עדכוני שחקנים</a>
     </nav>
 
@@ -117,6 +118,16 @@
         </div>
         <div id="kills-content" role="tabpanel" tabindex="0" aria-labelledby="kills-night" aria-live="polite"></div>
       </section>
+      <section id="view-crybaby" hidden>
+        <div class="sales-heading">
+          <h2>הבכיין היומי</h2>
+          <div class="night-actions">
+            <button type="button" id="crybaby-replay">▶ הפעלה מחדש</button>
+            <button type="button" id="crybaby-sound" aria-pressed="true">🔊 צליל</button>
+          </div>
+        </div>
+        <div id="crybaby-content" aria-live="polite"></div>
+      </section>
       <section id="view-updates" hidden>
         <div class="segmented updates-tabs" role="tablist" aria-label="סוג עדכון">
           <button type="button" data-updates-tab="hot" class="active">🔥 שחקנים חמים</button>
@@ -147,7 +158,7 @@
 
   <dialog id="whats-new-dialog" class="whats-new-dialog" aria-labelledby="whats-new-title">
     <h2 id="whats-new-title">מה חדש?</h2>
-    <p>בלחיצה על קבוצה מסוימת, מופיעים השחקנים לפי הממוצע מהגבוה לנמוך.</p>
+    <p>חדש בתפריט: <strong>הבכיין היומי</strong> 😭 – המנג׳ר שהשחקנים שלו עשו אתמול הכי הרבה פחות מהממוצע שלהם. מגיע לו טישו.</p>
     <button id="whats-new-close" type="button">הבנתי</button>
   </dialog>
 

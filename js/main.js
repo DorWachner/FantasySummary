@@ -6,11 +6,12 @@ import { initTable, renderStatus, setMovements, setTeams } from "./tableView.js"
 import { initChart, renderChartStatus, setChartData } from "./chartView.js";
 import { initRoster, openRoster, resetRosters } from "./rosterView.js";
 import { initUpdates, setUpdatesContext, showUpdates } from "./updatesView.js";
-import { initWhatsNew, showWhatsNewOnce } from "./whatsNew.js?v=today-only";
+import { initWhatsNew, showWhatsNewOnce } from "./whatsNew.js?v=crybaby";
 
 import { setSalesContext, showSales } from "./salesView.js?v=rankings-7";
+import { setCrybabyContext, showCrybaby } from "./crybabyView.js?v=1";
 import { openNightFirst, setNightContext, shouldOpenNightFirst, showNightWinner } from "./nightWinnerView.js?v=night-4";
-const VIEWS = ["table", "night", "updates", "sales", "kills"];
+const VIEWS = ["table", "night", "updates", "sales", "kills", "crybaby"];
 const refreshButton = document.getElementById("refresh");
 const updatedAtElement = document.getElementById("updated-at");
 const lightbox = document.getElementById("lightbox");
@@ -34,6 +35,7 @@ const showView = () => {
   });
   if (view === "sales" || view === "kills") showSales();
   if (view === "night") showNightWinner();
+  if (view === "crybaby") showCrybaby();
   if (view === "updates") {
     showUpdates();
   }
@@ -72,6 +74,7 @@ const load = () => {
       const teamsById = new Map(teams.map((team) => [team.teamId, team]));
       setSalesContext({ seasonId, latestPeriod, period: lastNight, teams: teamsById });
       setNightContext({ seasonId, latestPeriod, period: lastNight, teams: teamsById });
+      setCrybabyContext({ seasonId, latestPeriod, period: lastNight, teams: teamsById });
       const isOnTable = ["", "#table"].includes(location.hash);
       if (isOnTable && shouldOpenNightFirst(lastNight)) {
         openNightFirst();

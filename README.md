@@ -27,6 +27,16 @@ public and ESPN allows cross-origin requests, so no login and no server are need
 - After the winners, a full table of the night: every team's games, points and average, sortable
   by points or by average.
 
+**הבכיין היומי** (`#crybaby`)
+
+- The manager whose players fell furthest below expectations last night. Expectation is the sum of
+  the season averages (before that night) of the active-lineup players who played; 60 points from
+  two players who average 40 and 50 is −30. Bench and IR players do not count.
+- The loser's photo turns wintry grey, rain falls, tears run from the eyes and a tissue arrives,
+  with a synthesized sad trombone (`js/sadTrombone.js`, same 🔊 setting as the drum roll).
+- Where the eyes are in each team photo is set by hand in `js/faces.js`; a new photo needs an entry there.
+- Below it: the culprits, and a table of every team against its expectation.
+
 **עדכוני שחקנים** (`#updates`)
 
 - **שחקנים חמים**: the 20 free agents with the best average over their last 3 games this season.
