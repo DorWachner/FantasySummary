@@ -776,29 +776,40 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
 .chip button { width: 40px; height: 40px; padding: 0; border: none; color: var(--muted); }
 .compare-summary { margin: 18px 0 10px; }
 #compare-result > .status { margin-top: 16px; }
-.compare-scroll { overflow-x: auto; }
-.compare-table { width: auto; min-width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
-.compare-table th, .compare-table td { padding: 10px 12px; text-align: center; white-space: nowrap; background: var(--surface); }
-.compare-table thead button { padding: 4px 0; border: none; color: inherit; font-weight: inherit; }
-.compare-table thead th { background: var(--bg); }
+/* The names table stays put; only the stats table next to it scrolls. Fixed heights keep their rows level. */
+.compare-board { --head: 46px; --row: 76px; --foot: 60px; display: flex; overflow: hidden; }
+.compare-names { flex: 0 0 280px; width: 280px; table-layout: fixed; border-inline-end: 1px solid var(--border); }
+.compare-scroll { position: relative; flex: 1; min-width: 0; overflow: auto hidden; overscroll-behavior-x: contain; }
+.compare-table { border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.compare-table :is(th, td):not(.visually-hidden) { padding: 0 12px; text-align: center; white-space: nowrap; background: var(--surface); }
+.compare-table thead th:not(.visually-hidden) { height: var(--head); background: var(--bg); }
+.compare-table tbody td { height: var(--row); }
+.compare-table tfoot td:not(.visually-hidden) { height: var(--foot); background: var(--bg); border-bottom: none; font-weight: 600; }
+.compare-table tbody tr:last-child td { border-bottom: 1px solid var(--border); }
+.compare-table:not(:has(tfoot)) tbody tr:last-child td { border-bottom: none; }
+.compare-table tbody .is-main td { background: var(--top); }
+.compare-table.compare-names :is(th, td) { text-align: start; overflow: hidden; }
+.compare-table thead button { min-height: 44px; padding: 0; border: none; color: inherit; font-weight: inherit; }
 .compare-table thead .arrow { width: auto; margin-inline-start: 3px; font-size: 10px; }
-.compare-table .compare-player { position: sticky; inset-inline-start: 0; z-index: 1; text-align: start; font-size: 14px; border-inline-end: 1px solid var(--border); }
-.compare-table tbody .compare-player { color: var(--text); font-size: 15px; }
-.compare-player > div { display: flex; align-items: center; gap: 10px; }
-.compare-rank { min-width: 18px; color: var(--muted); font-weight: 400; }
-.compare-player small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
-.compare-table tbody .is-main > * { background: var(--top); }
 .compare-table td.sorted { font-weight: 700; }
 .compare-table td.best { color: var(--up); font-weight: 700; }
-.compare-table tbody tr:last-child td, .compare-table tbody tr:last-child th { border-bottom: 1px solid var(--border); }
-.compare-table tfoot > tr > * { background: var(--bg); border-bottom: none; font-weight: 600; color: var(--text); }
+.compare-player { display: flex; align-items: center; gap: 10px; }
+.compare-rank { flex: none; min-width: 18px; color: var(--muted); }
+.compare-name { flex: 1; min-width: 0; }
+.compare-name .name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: normal; text-align: right; font-size: 15px; font-weight: 600; line-height: 1.2; }
+.compare-names small { display: block; overflow: hidden; text-overflow: ellipsis; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--muted); }
+.compare-average { display: block; overflow: hidden; text-overflow: ellipsis; }
+.compare-names .compare-team { display: flex; align-items: center; gap: 5px; }
+.compare-team bdi { min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+.compare-team .badge { flex: none; padding: 0 6px; font-size: 11px; line-height: 15px; }
 @media (max-width: 720px) {
   .compare-form { grid-template-columns: minmax(0, 1fr); padding: 12px; }
   .compare-form input, .compare-form select, .picker-box { max-width: none; }
   .compare-form .segmented { display: grid; grid-template-columns: 1fr 1fr; }
-  .compare-table th, .compare-table td { padding: 10px 8px; }
-  .compare-table .compare-player { width: 128px; min-width: 128px; max-width: 128px; white-space: normal; }
-  .compare-table .compare-player .headshot { display: none; }
-  .compare-table tbody .compare-player { font-size: 14px; }
-  .compare-player > div { gap: 6px; }
+  .compare-board { --row: 84px; }
+  .compare-names { flex-basis: 152px; width: 152px; }
+  .compare-table :is(th, td):not(.visually-hidden) { padding: 0 8px; }
+  .compare-player { gap: 4px; }
+  .compare-player .headshot { display: none; }
+  .compare-name .name { font-size: 14px; }
 }

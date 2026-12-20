@@ -5,7 +5,7 @@ import { buildSeasonHistory, getRankMovement, toTeamSummaries } from "./standing
 import { initTable, renderStatus, setMovements, setTeams } from "./tableView.js?v=pace-1";
 import { initChart, renderChartStatus, setChartData } from "./chartView.js";
 import { initRoster, openRoster, resetRosters } from "./rosterView.js";
-import { initCompare, setCompareContext, showCompare } from "./compareView.js";
+import { initCompare, setCompareContext, showCompare } from "./compareView.js?v=2";
 import { initMenu } from "./menu.js";
 import { setRankingContext, showRanking } from "./rankingView.js";
 import { initWhatsNew, showWhatsNewOnce } from "./whatsNew.js?v=crybaby";

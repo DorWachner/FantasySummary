@@ -154,21 +154,26 @@ const renderHeader = (column) => {
     <button type="button" data-sort-column="${column.key}">${column.label}<span class="arrow">${isActive ? (isDescending ? "▼" : "▲") : ""}</span></button></th>`;
 };
 
-const renderRow = (player, index, best) => {
-  const draft = player.round ? `סיבוב ${player.round}, בחירה ${player.pick}` : "לא נבחר בדראפט";
-  return `<tr class="${player.playerId === mainId ? "is-main" : ""}">
-    <th scope="row" class="compare-player"><div>
+// The names are a table of their own, outside the scrolling one: a sticky column inside it
+// jumped while scrolling on phones. Both tables share fixed row heights (see the CSS).
+const renderNameRow = (player, index) => `<tr class="${player.playerId === mainId ? "is-main" : ""}">
+    <td><div class="compare-player">
       <span class="compare-rank">${index + 1}</span>${renderHeadshot(player)}
-      <span class="compare-name"><bdi>${escapeHtml(player.name)}</bdi>${player.injuryLabel ? ` <span class="badge">${escapeHtml(player.injuryLabel)}</span>` : ""}
-        <small><bdi>${escapeHtml(getTeamName(player))}</bdi></small><small>${draft}</small></span>
-    </div></th>
+      <span class="compare-name">
+        <bdi class="name">${escapeHtml(player.name)}</bdi>
+        <small class="compare-team">${player.injuryLabel ? `<span class="badge">${escapeHtml(player.injuryLabel)}</span>` : ""}<bdi>${escapeHtml(getTeamName(player))}</bdi></small>
+        <small>${player.round ? `סיבוב ${player.round}, בחירה ${player.pick}` : "לא נבחר בדראפט"}</small>
+      </span>
+    </div></td></tr>`;
+
+const renderStatsRow = (player, best) => `<tr class="${player.playerId === mainId ? "is-main" : ""}">
+    <th scope="row" class="visually-hidden">${escapeHtml(player.name)}</th>
     ${COLUMNS.map((column, columnIndex) => {
       const value = getValue(column, player);
       const classes = [column.key === sortKey ? "sorted" : "", value !== null && value === best[columnIndex] ? "best" : ""].join(" ");
       return `<td class="${classes}">${formatValue(column, value)}</td>`;
     }).join("")}
   </tr>`;
-};
 
 const renderResult = () => {
   const main = players.get(mainId);
@@ -183,17 +188,25 @@ const renderResult = () => {
   const column = COLUMNS.find((candidate) => candidate.key === sortKey);
   const rows = sortPlayers([main, ...rivals], column, isDescending);
   const best = COLUMNS.map((candidate) => getBest(candidate, rows));
+  const hasAverage = rivals.length > 1;
   const place = rows.indexOf(main) + 1;
   const scrollLeft = result.querySelector(".compare-scroll")?.scrollLeft ?? 0;
   result.innerHTML = `
     <p class="compare-summary"><strong><bdi>${escapeHtml(main.name)}</bdi></strong> במקום <strong>${place}</strong> מתוך ${rows.length} · ${column.title}${isDescending ? "" : " (מהנמוך לגבוה)"}</p>
-    <div class="card compare-scroll" tabindex="0" role="region" aria-label="טבלת השוואה">
-      <table class="compare-table">
-        <thead><tr><th class="compare-player">שחקן</th>${COLUMNS.map(renderHeader).join("")}</tr></thead>
-        <tbody>${rows.map((player, index) => renderRow(player, index, best)).join("")}</tbody>
-        ${rivals.length > 1 ? `<tfoot><tr><th scope="row" class="compare-player">ממוצע <bdi>${escapeHtml(getRivalsName())}</bdi><small>בלי <bdi>${escapeHtml(main.name)}</bdi></small></th>
-          ${COLUMNS.map((candidate) => `<td>${formatValue(candidate, getGroupValue(candidate, rivals), Math.max(candidate.digits, candidate.kind === "total" ? 1 : 0))}</td>`).join("")}</tr></tfoot>` : ""}
+    <div class="card compare-board">
+      <table class="compare-table compare-names">
+        <thead><tr><th>שחקן</th></tr></thead>
+        <tbody>${rows.map(renderNameRow).join("")}</tbody>
+        ${hasAverage ? `<tfoot><tr><td><span class="compare-average">ממוצע <bdi>${escapeHtml(getRivalsName())}</bdi></span><small>בלי <bdi>${escapeHtml(main.name)}</bdi></small></td></tr></tfoot>` : ""}
       </table>
+      <div class="compare-scroll" tabindex="0" role="region" aria-label="טבלת השוואה">
+        <table class="compare-table compare-stats">
+          <thead><tr><th class="visually-hidden">שחקן</th>${COLUMNS.map(renderHeader).join("")}</tr></thead>
+          <tbody>${rows.map((player) => renderStatsRow(player, best)).join("")}</tbody>
+          ${hasAverage ? `<tfoot><tr><th scope="row" class="visually-hidden">ממוצע</th>
+            ${COLUMNS.map((candidate) => `<td>${formatValue(candidate, getGroupValue(candidate, rivals), Math.max(candidate.digits, candidate.kind === "total" ? 1 : 0))}</td>`).join("")}</tr></tfoot>` : ""}
+        </table>
+      </div>
     </div>
     <p class="hint">לחיצה על כותרת ממיינת לפי השדה, ולחיצה נוספת הופכת את הכיוון. הערך הטוב בכל עמודה מודגש בירוק. גוללים הצידה לשאר השדות.</p>`;
   result.querySelector(".compare-scroll").scrollLeft = scrollLeft;
