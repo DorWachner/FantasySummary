@@ -4,22 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fantasy Summary</title>
-  <link rel="stylesheet" href="css/styles.css?v=pace-1">
+  <link rel="stylesheet" href="css/styles.css?v=compare-1">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
-  <script src="js/main.js?v=pace-1" type="module"></script>
+  <script src="js/main.js?v=compare-1" type="module"></script>
 </head>
 <body class="is-booting">
-  <div class="layout">
-    <nav class="sidebar" aria-label="תפריט">
-      <div class="brand">🏀 Fantasy Summary</div>
+  <div class="topbar">
+    <button id="menu-toggle" type="button" aria-label="תפריט" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <span class="brand">🏀 Fantasy Summary</span>
+  </div>
+  <div id="menu-backdrop" class="menu-backdrop"></div>
+  <nav id="menu" class="menu" aria-label="תפריט" inert>
+      <button id="menu-close" type="button" aria-label="סגירת התפריט">✕</button>
       <a href="#table" data-nav="table">טבלה</a>
       <a href="#night" data-nav="night">המנג'ר של הלילה</a>
       <a href="#sales" data-nav="sales">טבלת מכירות</a>
       <a href="#kills" data-nav="kills">טבלת הריגות</a>
       <a href="#crybaby" data-nav="crybaby">הבכיין היומי</a>
       <a href="#ranking" data-nav="ranking">דירוג שחקנים</a>
-    </nav>
-
+      <a href="#compare" data-nav="compare">השוואת שחקנים</a>
+  </nav>
+  <div class="layout">
     <main>
       <div id="app-loading" role="status">
         <div class="loader-court" aria-hidden="true">
@@ -133,6 +140,48 @@
         <div class="sales-heading"><h2>דירוג שחקנים</h2></div>
         <p class="hint">כל השחקנים בסגלים של הליגה, לפי ממוצע נקודות למשחק העונה. הקבוצה היא הקבוצה הנוכחית של השחקן.</p>
         <div id="ranking-content" class="card ranking-card" aria-live="polite"></div>
+      </section>
+      <section id="view-compare" hidden>
+        <div class="sales-heading"><h2>השוואת שחקנים</h2></div>
+        <div id="compare-status" aria-live="polite"></div>
+        <div id="compare-form" class="card compare-form" hidden>
+          <div id="compare-main" class="picker">
+            <label for="compare-main-input">השחקן</label>
+            <div class="picker-box">
+              <input id="compare-main-input" type="search" placeholder="חיפוש שחקן באנגלית" autocomplete="off" spellcheck="false">
+              <div class="picker-results" hidden></div>
+            </div>
+            <div class="picker-chips"></div>
+          </div>
+          <div class="compare-against">
+            <span class="field-label" id="compare-mode-label">מול מי?</span>
+            <div class="segmented" role="group" aria-labelledby="compare-mode-label">
+              <button type="button" data-compare-mode="player">שחקן</button>
+              <button type="button" data-compare-mode="round">סיבוב בדראפט</button>
+              <button type="button" data-compare-mode="team">קבוצה</button>
+              <button type="button" data-compare-mode="group">אוסף שחקנים</button>
+            </div>
+            <div id="compare-player-field" class="picker">
+              <label for="compare-player-input" class="visually-hidden">שחקן להשוואה</label>
+              <div class="picker-box">
+                <input id="compare-player-input" type="search" placeholder="חיפוש שחקן להשוואה" autocomplete="off" spellcheck="false">
+                <div class="picker-results" hidden></div>
+              </div>
+              <div class="picker-chips"></div>
+            </div>
+            <div id="compare-round-field" hidden><select id="compare-round" aria-label="סיבוב בדראפט"></select></div>
+            <div id="compare-team-field" hidden><select id="compare-team" aria-label="קבוצה"></select></div>
+            <div id="compare-group-field" class="picker" hidden>
+              <label for="compare-group-input" class="visually-hidden">הוספת שחקן לאוסף</label>
+              <div class="picker-box">
+                <input id="compare-group-input" type="search" placeholder="הוספת שחקן לאוסף" autocomplete="off" spellcheck="false">
+                <div class="picker-results" hidden></div>
+              </div>
+              <div class="picker-chips"></div>
+            </div>
+          </div>
+        </div>
+        <div id="compare-result"></div>
       </section>
     </main>
   </div>

@@ -5,13 +5,15 @@ import { buildSeasonHistory, getRankMovement, toTeamSummaries } from "./standing
 import { initTable, renderStatus, setMovements, setTeams } from "./tableView.js?v=pace-1";
 import { initChart, renderChartStatus, setChartData } from "./chartView.js";
 import { initRoster, openRoster, resetRosters } from "./rosterView.js";
+import { initCompare, setCompareContext, showCompare } from "./compareView.js";
+import { initMenu } from "./menu.js";
 import { setRankingContext, showRanking } from "./rankingView.js";
 import { initWhatsNew, showWhatsNewOnce } from "./whatsNew.js?v=crybaby";
 
 import { setSalesContext, showSales } from "./salesView.js?v=rankings-7";
 import { setCrybabyContext, showCrybaby } from "./crybabyView.js?v=1";
 import { openNightFirst, setNightContext, shouldOpenNightFirst, showNightWinner } from "./nightWinnerView.js?v=night-4";
-const VIEWS = ["table", "night", "ranking", "sales", "kills", "crybaby"];
+const VIEWS = ["table", "night", "ranking", "compare", "sales", "kills", "crybaby"];
 const refreshButton = document.getElementById("refresh");
 const updatedAtElement = document.getElementById("updated-at");
 const lightbox = document.getElementById("lightbox");
@@ -37,6 +39,7 @@ const showView = () => {
   if (view === "night") showNightWinner();
   if (view === "crybaby") showCrybaby();
   if (view === "ranking") showRanking();
+  if (view === "compare") showCompare();
 };
 
 const loadHistory = (latestPeriod) =>
@@ -79,6 +82,7 @@ const load = () => {
         history.replaceState(null, "", "#night");
       }
       setRankingContext({ seasonId, teams: teamsById });
+      setCompareContext({ seasonId, teams: teamsById });
       showView();
       return loadHistory(latestPeriod);
     })
@@ -135,6 +139,8 @@ initTable({
 });
 initChart();
 initRoster();
+initCompare();
+initMenu();
 initWhatsNew();
 initLightbox();
 showView();

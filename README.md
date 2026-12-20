@@ -18,7 +18,7 @@ public and ESPN allows cross-origin requests, so no login and no server are need
 - Sort by points or by average; click again to flip the direction.
 - Click a team to open its roster: lineup slot, season points, average and last-7-days average.
 - A season chart of cumulative points or rank per day.
-- Below 1260px the table turns into cards.
+- Below 1060px the table turns into cards.
 
 **המנג'ר של הלילה** (`#night`)
 
@@ -45,6 +45,15 @@ public and ESPN allows cross-origin requests, so no login and no server are need
 - Each row shows the draft round and pick (ESPN's `mDraftDetail`) and the player's current team. When
   another team drafted the player, its name appears next to the pick.
 
+**השוואת שחקנים** (`#compare`)
+
+- One player against another player, a draft round, a fantasy team, or any set of players.
+- The result is a table with every ESPN season stat, sortable by each column, with the best value of
+  each column in green and the group's average (without the chosen player) at the bottom.
+- The search covers the season's top 500 players by fantasy points, plus everyone rostered or drafted.
+
+The menu is a drawer (`js/menu.js`), closed by default, that slides in from the right.
+
 ## Daily history
 
 Rank changes and the chart need every team's points for every day of the season. ESPN serves that
@@ -69,6 +78,8 @@ node scripts/updateHistory.mjs
 | `js/standings.js` | Team rows, daily ranks, rank movement |
 | `js/tableView.js`, `js/chartView.js`, `js/rosterView.js` | The table view |
 | `js/pace.js` | Games pace of each team against the league average |
+| `js/compare.js`, `js/compareView.js` | The player comparison view |
+| `js/menu.js` | The navigation drawer |
 | `js/ranking.js`, `js/rankingView.js` | The player ranking view |
 | `scripts/updateHistory.mjs`, `.github/workflows/update-history.yml` | Daily history job |
 
