@@ -13,10 +13,12 @@ public and ESPN allows cross-origin requests, so no login and no server are need
 
 - One row per team: rank change since yesterday and days at the current rank, photo, team, manager,
   games played, points, average per game, and the gap from first place.
+- Pace (קצב): games played against the league average. 5% or more below is slow, 5% or more above is
+  rushing, within 1% is on pace, and in between is slightly behind or ahead.
 - Sort by points or by average; click again to flip the direction.
 - Click a team to open its roster: lineup slot, season points, average and last-7-days average.
 - A season chart of cumulative points or rank per day.
-- Below 1100px the table turns into cards.
+- Below 1260px the table turns into cards.
 
 **המנג'ר של הלילה** (`#night`)
 
@@ -37,14 +39,11 @@ public and ESPN allows cross-origin requests, so no login and no server are need
 - Where the eyes are in each team photo is set by hand in `js/faces.js`; a new photo needs an entry there.
 - Below it: the culprits, and a table of every team against its expectation.
 
-**עדכוני שחקנים** (`#updates`)
+**דירוג שחקנים** (`#ranking`)
 
-- **שחקנים חמים**: the 20 free agents with the best average over their last 3 games this season.
-  Candidates are ESPN's top 100 free agents by total points over the last 7 days and over the last 15 days.
-- **שחקנים קרים**: the 20 rostered players with the worst average over their last 3 games.
-- **עדכוני פציעות**: every injured rostered player with ESPN's expected return date, sortable.
-
-Players need 3 games this season to appear in the hot and cold lists.
+- Every player on a roster in the league, sorted by season average per game.
+- Each row shows the draft round and pick (ESPN's `mDraftDetail`) and the player's current team. When
+  another team drafted the player, its name appears next to the pick.
 
 ## Daily history
 
@@ -69,7 +68,8 @@ node scripts/updateHistory.mjs
 | `js/history.js` | Daily points from `data/history.json` plus missing days from ESPN |
 | `js/standings.js` | Team rows, daily ranks, rank movement |
 | `js/tableView.js`, `js/chartView.js`, `js/rosterView.js` | The table view |
-| `js/players.js`, `js/updatesView.js` | The player updates view |
+| `js/pace.js` | Games pace of each team against the league average |
+| `js/ranking.js`, `js/rankingView.js` | The player ranking view |
 | `scripts/updateHistory.mjs`, `.github/workflows/update-history.yml` | Daily history job |
 
 ## Team photos

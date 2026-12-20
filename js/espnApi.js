@@ -41,18 +41,15 @@ export const fetchRosters = (seasonId) => fetchJson(getLeagueUrl(seasonId, ["mRo
 
 // Per-game stats come from the player card; enough recent periods to find a player's last 3 games.
 const RECENT_PERIODS_WINDOW = 15;
-const MAX_FREE_AGENTS = 100;
 
-// ESPN ignores sortAppliedStatTotal when per-game stats are requested, unless the sorted total
-// is also listed in additionalValue: without it the free agents came back in an arbitrary order.
-const fetchPlayerCards = (seasonId, playersFilter, sortedTotalIds = []) =>
+export const fetchRosteredPlayerCards = (seasonId) =>
   fetch(getLeagueUrl(seasonId, ["kona_playercard"]), {
     headers: {
       accept: "application/json",
       "x-fantasy-filter": JSON.stringify({
         players: {
-          ...playersFilter,
-          filterStatsForTopScoringPeriodIds: { value: RECENT_PERIODS_WINDOW, additionalValue: sortedTotalIds }
+          filterStatus: { value: ["ONTEAM"] },
+          filterStatsForTopScoringPeriodIds: { value: RECENT_PERIODS_WINDOW, additionalValue: [] }
         }
       })
     }
@@ -63,28 +60,6 @@ const fetchPlayerCards = (seasonId, playersFilter, sortedTotalIds = []) =>
     return response.json().then((data) => data.players ?? []);
   });
 
-export const fetchRosteredPlayerCards = (seasonId) =>
-  fetchPlayerCards(seasonId, { filterStatus: { value: ["ONTEAM"] } });
-
-// ESPN applied-total windows: "01" is the last 7 days, "02" the last 15.
-const FREE_AGENT_WINDOWS = ["01", "02"];
-
-const fetchTopFreeAgentCards = (seasonId, window) =>
-  fetchPlayerCards(seasonId, {
-    filterStatus: { value: ["FREEAGENT", "WAIVERS"] },
-    filterActive: { value: true },
-    limit: MAX_FREE_AGENTS,
-    sortAppliedStatTotal: { sortAsc: false, sortPriority: 1, value: `${window}${seasonId}` }
-  }, [`${window}${seasonId}`]);
-
-// Candidates for the hot list. ESPN can only sort by total points, so a player with a strong
-// last 3 games but few games this week ranks low on the 7-day total; the 15-day total catches him.
-export const fetchFreeAgentCards = (seasonId) =>
-  Promise.all(FREE_AGENT_WINDOWS.map((window) => fetchTopFreeAgentCards(seasonId, window))).then((lists) => {
-    const byId = new Map();
-    lists.flat().forEach((card) => byId.set(card.player?.id ?? card.id, card));
-    return [...byId.values()];
-  });
 export const fetchSeasonCards = (seasonId) =>
   fetch(getLeagueUrl(seasonId, ["kona_player_info"]), {
     headers: { "x-fantasy-filter": JSON.stringify({ players: {

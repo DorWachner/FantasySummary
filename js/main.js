@@ -2,16 +2,16 @@ import { ESPN_STANDINGS_URL, getCurrentSeasonId, getLeagueUrl } from "./config.j
 import { fetchLeague, getLatestPeriod } from "./espnApi.js?v=hot-2";
 import { loadPeriodPoints } from "./history.js";
 import { buildSeasonHistory, getRankMovement, toTeamSummaries } from "./standings.js";
-import { initTable, renderStatus, setMovements, setTeams } from "./tableView.js";
+import { initTable, renderStatus, setMovements, setTeams } from "./tableView.js?v=pace-1";
 import { initChart, renderChartStatus, setChartData } from "./chartView.js";
 import { initRoster, openRoster, resetRosters } from "./rosterView.js";
-import { initUpdates, setUpdatesContext, showUpdates } from "./updatesView.js";
+import { setRankingContext, showRanking } from "./rankingView.js";
 import { initWhatsNew, showWhatsNewOnce } from "./whatsNew.js?v=crybaby";
 
 import { setSalesContext, showSales } from "./salesView.js?v=rankings-7";
 import { setCrybabyContext, showCrybaby } from "./crybabyView.js?v=1";
 import { openNightFirst, setNightContext, shouldOpenNightFirst, showNightWinner } from "./nightWinnerView.js?v=night-4";
-const VIEWS = ["table", "night", "updates", "sales", "kills", "crybaby"];
+const VIEWS = ["table", "night", "ranking", "sales", "kills", "crybaby"];
 const refreshButton = document.getElementById("refresh");
 const updatedAtElement = document.getElementById("updated-at");
 const lightbox = document.getElementById("lightbox");
@@ -36,9 +36,7 @@ const showView = () => {
   if (view === "sales" || view === "kills") showSales();
   if (view === "night") showNightWinner();
   if (view === "crybaby") showCrybaby();
-  if (view === "updates") {
-    showUpdates();
-  }
+  if (view === "ranking") showRanking();
 };
 
 const loadHistory = (latestPeriod) =>
@@ -80,7 +78,7 @@ const load = () => {
         openNightFirst();
         history.replaceState(null, "", "#night");
       }
-      setUpdatesContext({ seasonId, latestPeriod, teamsById: new Map(teams.map((team) => [team.teamId, team])) });
+      setRankingContext({ seasonId, teams: teamsById });
       showView();
       return loadHistory(latestPeriod);
     })
@@ -137,7 +135,6 @@ initTable({
 });
 initChart();
 initRoster();
-initUpdates();
 initWhatsNew();
 initLightbox();
 showView();

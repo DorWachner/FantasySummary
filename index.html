@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fantasy Summary</title>
-  <link rel="stylesheet" href="css/styles.css?v=tabs-one-row">
+  <link rel="stylesheet" href="css/styles.css?v=pace-1">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
-  <script src="js/main.js?v=crybaby-1" type="module"></script>
+  <script src="js/main.js?v=pace-1" type="module"></script>
 </head>
 <body class="is-booting">
   <div class="layout">
@@ -17,7 +17,7 @@
       <a href="#sales" data-nav="sales">טבלת מכירות</a>
       <a href="#kills" data-nav="kills">טבלת הריגות</a>
       <a href="#crybaby" data-nav="crybaby">הבכיין היומי</a>
-      <a href="#updates" data-nav="updates">עדכוני שחקנים</a>
+      <a href="#ranking" data-nav="ranking">דירוג שחקנים</a>
     </nav>
 
     <main>
@@ -48,13 +48,14 @@
                 <th>שם הקבוצה</th>
                 <th>שם המנג'ר</th>
                 <th>מספר משחקים</th>
+                <th title="מספר המשחקים של הקבוצה לעומת הממוצע בליגה">קצב</th>
                 <th class="sortable" data-sort="totalPoints">נקודות <span class="arrow"></span></th>
                 <th class="sortable" data-sort="averagePointsPerGame">ממוצע למשחק <span class="arrow"></span></th>
                 <th>פער מהראשון</th>
               </tr>
             </thead>
             <tbody id="rows">
-              <tr><td colspan="9"><span class="status">טוען נתונים מ-ESPN...</span></td></tr>
+              <tr><td colspan="10"><span class="status">טוען נתונים מ-ESPN...</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -66,7 +67,7 @@
         </div>
         <div id="cards" class="cards"></div>
 
-        <p class="hint">לחיצה על "נקודות" או "ממוצע למשחק" ממיינת את הטבלה, ולחיצה נוספת הופכת את הכיוון. לחיצה על קבוצה פותחת את הסגל שלה. השינוי בדירוג הוא מאתמול, לפי הנקודות.</p>
+        <p class="hint">לחיצה על "נקודות" או "ממוצע למשחק" ממיינת את הטבלה, ולחיצה נוספת הופכת את הכיוון. לחיצה על קבוצה פותחת את הסגל שלה. השינוי בדירוג הוא מאתמול, לפי הנקודות. הקצב משווה את מספר המשחקים לממוצע הליגה: 5% ומעלה מתחתיו הוא איטי, 5% ומעלה מעליו הוא ממהר, ועד 1% לכל כיוון הוא קצב טוב.</p>
 
         <section id="chart-section" class="card chart-card viz-root">
           <div class="chart-header">
@@ -128,13 +129,10 @@
         </div>
         <div id="crybaby-content" aria-live="polite"></div>
       </section>
-      <section id="view-updates" hidden>
-        <div class="segmented updates-tabs" role="tablist" aria-label="סוג עדכון">
-          <button type="button" data-updates-tab="hot" class="active">🔥 שחקנים חמים</button>
-          <button type="button" data-updates-tab="cold">🧊 שחקנים קרים</button>
-          <button type="button" data-updates-tab="injuries">🩹 עדכוני פציעות</button>
-        </div>
-        <div id="updates-content" class="card updates-card"></div>
+      <section id="view-ranking" hidden>
+        <div class="sales-heading"><h2>דירוג שחקנים</h2></div>
+        <p class="hint">כל השחקנים בסגלים של הליגה, לפי ממוצע נקודות למשחק העונה. הקבוצה היא הקבוצה הנוכחית של השחקן.</p>
+        <div id="ranking-content" class="card ranking-card" aria-live="polite"></div>
       </section>
     </main>
   </div>

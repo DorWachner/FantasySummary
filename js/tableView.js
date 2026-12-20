@@ -1,4 +1,5 @@
 import { escapeHtml, formatNumber, renderTeamAvatar } from "./format.js";
+import { getAverageGames, getPace } from "./pace.js";
 
 const tableBody = document.getElementById("rows");
 const cardsContainer = document.getElementById("cards");
@@ -7,6 +8,7 @@ const sortHeaders = [...document.querySelectorAll("th.sortable")];
 const SORT_DIGITS = { totalPoints: 0, averagePointsPerGame: 2 };
 
 let teams = [];
+let averageGames = 0;
 let movementsByTeam = {};
 let sortKey = "totalPoints";
 let isDescending = true;
@@ -38,6 +40,17 @@ const renderGap = (team, leaderValue) => {
   return gap === 0 ? "—" : `<span dir="ltr">-${formatNumber(gap, SORT_DIGITS[sortKey])}</span>`;
 };
 
+const renderPace = (team) => {
+  const pace = getPace(team.gamesPlayed, averageGames);
+  if (!pace) {
+    return `<span class="muted">—</span>`;
+  }
+  const sign = pace.gamesDifference > 0 ? "+" : pace.gamesDifference < 0 ? "-" : "";
+  const title = `ממוצע הליגה: ${formatNumber(averageGames, 1)} משחקים לקבוצה`;
+  return `<span class="pace" title="${title}"><span class="pace-label ${pace.level}">${pace.label}</span>` +
+    `<small><span dir="ltr">${sign}${Math.abs(pace.gamesDifference)}</span> משחקים</small></span>`;
+};
+
 const renderTableRow = (team, index, leaderValue) => `
   <tr class="${team[sortKey] === leaderValue ? "leader" : ""}" data-team-id="${team.teamId}" tabindex="0">
     <td class="rank">${index + 1}</td>
@@ -46,6 +59,7 @@ const renderTableRow = (team, index, leaderValue) => `
     <td class="team-name">${escapeHtml(team.teamName)}</td>
     <td>${escapeHtml(team.managerName)}</td>
     <td class="number">${formatNumber(team.gamesPlayed)}</td>
+    <td>${renderPace(team)}</td>
     <td class="number">${formatNumber(team.totalPoints)}</td>
     <td class="number">${formatNumber(team.averagePointsPerGame, 2)}</td>
     <td class="number muted">${renderGap(team, leaderValue)}</td>
@@ -67,6 +81,7 @@ const renderCard = (team, index, leaderValue) => `
       <div><dt>נקודות</dt><dd>${formatNumber(team.totalPoints)}</dd></div>
       <div><dt>ממוצע</dt><dd>${formatNumber(team.averagePointsPerGame, 2)}</dd></div>
       <div><dt>פער</dt><dd>${renderGap(team, leaderValue)}</dd></div>
+      <div class="pace-row"><dt>קצב משחקים</dt><dd>${renderPace(team)}</dd></div>
     </dl>
   </article>`;
 
@@ -88,12 +103,13 @@ const render = () => {
 
 export const renderStatus = (message, isError = false) => {
   const statusHtml = `<span class="status ${isError ? "error" : ""}">${escapeHtml(message)}</span>`;
-  tableBody.innerHTML = `<tr><td colspan="9">${statusHtml}</td></tr>`;
+  tableBody.innerHTML = `<tr><td colspan="10">${statusHtml}</td></tr>`;
   cardsContainer.innerHTML = statusHtml;
 };
 
 export const setTeams = (nextTeams) => {
   teams = nextTeams;
+  averageGames = getAverageGames(teams);
   movementsByTeam = {};
   render();
 };

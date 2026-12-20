@@ -110,7 +110,7 @@ button:disabled { opacity: 0.5; cursor: default; }
 }
 .sidebar a:hover { background: var(--row-hover); }
 .sidebar a.active { background: var(--row-hover); color: var(--accent); font-weight: 600; }
-main { flex: 1; min-width: 0; padding: 32px 24px; max-width: 1100px; }
+main { flex: 1; min-width: 0; padding: 32px 24px; max-width: 1200px; }
 .subtitle { color: var(--muted); margin: 0 0 20px; font-size: 14px; }
 
 .card {
@@ -141,6 +141,24 @@ tbody tr.leader, .team-card.leader { background: var(--top); }
 .movement .up { color: var(--up); font-weight: 700; }
 .movement .down { color: var(--down); font-weight: 700; }
 .movement .same { color: var(--muted); font-size: 10px; }
+
+/* Games pace against the league average: strong colors far from it, soft ones close to it. */
+.pace { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; white-space: nowrap; }
+.pace small { font-size: 11px; font-weight: 400; color: var(--text-secondary); }
+.pace-label { padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 650; }
+.pace-label.slow { background: #c62828; color: #fff; }
+.pace-label.bit-slow { background: #ffdf9e; color: #6b3f00; }
+.pace-label.good { background: var(--grid); color: var(--text); }
+.pace-label.bit-fast { background: #c9efd3; color: #0f5127; }
+.pace-label.fast { background: #15803d; color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .pace-label.bit-slow { background: #5a3d0c; color: #ffd78a; }
+  .pace-label.good { background: #303646; }
+  .pace-label.bit-fast { background: #1c4a2c; color: #a9ecbd; }
+}
+.team-card .pace-row { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 8px; }
+.team-card .pace { flex-direction: row-reverse; gap: 8px; }
+.team-card .pace small { font-size: 12px; }
 
 /* Avatars */
 .avatar {
@@ -187,7 +205,6 @@ td.games { white-space: nowrap; }
 .segmented button.active, .mobile-sort button.active { background: var(--accent); color: var(--surface); border-color: var(--accent); }
 .updates-tabs { margin-bottom: 16px; }
 .updates-tabs button { padding: 8px 14px; }
-.updates-card .intro { margin: 16px; }
 
 /* Chart */
 .chart-card { margin-top: 24px; padding: 16px; }
@@ -248,8 +265,8 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
 .lightbox img { max-width: 100%; max-height: 80vh; border-radius: 12px; display: block; margin: 0 auto; }
 .lightbox figcaption { margin-top: 10px; font-size: 16px; }
 
-/* The nine-column table needs about 900px next to the sidebar; below that, show cards. */
-@media (max-width: 1100px) {
+/* The ten-column table needs about 1000px next to the sidebar; below that, show cards. */
+@media (max-width: 1260px) {
   .table-card { display: none; }
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
   .mobile-sort { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 14px; }
@@ -718,4 +735,27 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
 @media (max-width: 560px) {
   .cry-stage { min-height: 380px; }
   .cry-tissue { left: 62%; }
+}
+
+/* Player ranking: a table on wide screens, two-line rows on phones. */
+.ranking-card { overflow: hidden; }
+.ranking-table td { border-bottom: none; }
+.ranking-table tbody tr:not(:last-child) { border-bottom: 1px solid var(--border); }
+.ranking-table .average strong { font-size: 17px; }
+.ranking-table .draft small { display: block; font-size: 12px; }
+.ranking-table .unit { display: none; }
+@media (max-width: 720px) {
+  .ranking-table, .ranking-table tbody { display: block; }
+  .ranking-table thead { display: none; }
+  .ranking-table tr { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 4px 8px; align-items: center; padding: 12px; }
+  .ranking-table td { padding: 0; border: none; }
+  .ranking-table td.rank { width: auto; }
+  .ranking-table td.player { min-width: 0; }
+  .ranking-table td.average { text-align: end; }
+  .ranking-table .average strong { font-size: 19px; }
+  .ranking-table td.draft { grid-area: 2 / 2; font-size: 13px; }
+  .ranking-table .draft small { display: inline; margin-inline-start: 4px; }
+  .ranking-table td.games-played { grid-area: 2 / 3; text-align: end; font-size: 12px; color: var(--muted); }
+  .ranking-table .unit { display: inline; }
+  .ranking-table td.fantasy-team { grid-area: 3 / 2 / 4 / 4; font-size: 13px; white-space: normal; }
 }
