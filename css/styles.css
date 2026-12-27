@@ -734,6 +734,9 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
 .ranking-table .unit { display: none; }
 main:has(#view-last30:not([hidden])) { max-width: 1500px; }
 .last30-layout { display: grid; grid-template-columns: minmax(0, 1fr) 450px; gap: 20px; align-items: start; }
+.last30-filter { margin-bottom: 12px; gap: 6px; }
+.last30-filter:empty { display: none; }
+.last30-filter button { min-height: 36px; }
 .last30-teams-table th, .last30-teams-table td { padding-inline: 8px; }
 .last30-teams-table td.fantasy-team { white-space: normal; }
 .last30-teams-table th { white-space: normal; }

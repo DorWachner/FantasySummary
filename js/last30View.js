@@ -7,12 +7,16 @@ import {
 } from "./last30.js";
 
 const panel = document.getElementById("last30-content");
+const filterPanel = document.getElementById("last30-filter");
 const teamsPanel = document.getElementById("last30-teams");
 const standingsPanel = document.getElementById("last30-standings");
 const SORT_DIGITS = { totalPoints: 0, averagePointsPerGame: 2 };
 
 let context = null;
 let rowsPromise = null;
+let playerRows = [];
+// Teams whose players are shown; empty means every team.
+const selectedTeams = new Set();
 let standings = null;
 let sortKey = "totalPoints";
 let isDescending = true;
@@ -30,9 +34,9 @@ const renderChange = (change) => {
 const renderTeam = (team) =>
   team ? `${renderTeamAvatar(team, "small")}<span>${escapeHtml(team.teamName)}</span>` : "—";
 
-const renderRow = (row, index) => `
+const renderRow = ({ row, rank }) => `
   <tr>
-    <td class="rank">${index + 1}</td>
+    <td class="rank">${rank}</td>
     <td class="player">
       <img class="headshot" src="${getPlayerHeadshotUrl(row.playerId)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
       <span><bdi>${escapeHtml(row.name)}</bdi>${row.injuryLabel ? ` <span class="badge">${escapeHtml(row.injuryLabel)}</span>` : ""}<small class="muted">${row.position} · ${row.proTeam}</small></span>
@@ -43,14 +47,37 @@ const renderRow = (row, index) => `
     <td class="fantasy-team">${renderTeam(context.teams.get(row.teamId))}</td>
   </tr>`;
 
-const renderRows = (rows) => {
+const renderFilterButton = (teamId, content, isActive) =>
+  `<button type="button" data-last30-team="${teamId}" aria-pressed="${isActive}"${isActive ? ' class="active"' : ""}>${content}</button>`;
+
+const renderFilter = () => {
+  filterPanel.innerHTML = renderFilterButton("all", "כל הקבוצות", selectedTeams.size === 0) +
+    [...context.teams.values()].map((team) =>
+      renderFilterButton(team.teamId, `<bdi>${escapeHtml(team.teamName)}</bdi>`, selectedTeams.has(team.teamId))).join("");
+};
+
+// The rank stays the player's rank in the whole league, also when only some teams are shown.
+const renderRows = () => {
+  const rows = playerRows
+    .map((row, index) => ({ row, rank: index + 1 }))
+    .filter(({ row }) => selectedTeams.size === 0 || selectedTeams.has(row.teamId));
   panel.innerHTML = rows.length
     ? `<table class="ranking-table last30-table">
         <thead><tr><th>#</th><th>שחקן</th><th>ממוצע 30 יום</th><th>משחקים ב-30 יום</th><th>ממוצע עונתי והפרש</th><th>קבוצה</th></tr></thead>
         <tbody>${rows.map(renderRow).join("")}</tbody>
       </table>`
-    : `<p class="status">אף שחקן בסגלים לא שיחק ב-30 הימים האחרונים.</p>`;
+    : `<p class="status">אין שחקנים ששיחקו ב-30 הימים האחרונים.</p>`;
 };
+
+filterPanel.addEventListener("click", (event) => {
+  const key = event.target.closest("[data-last30-team]")?.dataset.last30Team;
+  if (!key) return;
+  if (key === "all") selectedTeams.clear();
+  else if (!selectedTeams.delete(Number(key))) selectedTeams.add(Number(key));
+  renderFilter();
+  renderRows();
+  filterPanel.querySelector(`[data-last30-team="${key}"]`).focus();
+});
 
 const renderTeamRow = ({ teamId, season, recent, lineup }) => `
   <tr>
@@ -153,13 +180,17 @@ export const showLast30 = () => {
     return;
   }
   const { seasonId } = context;
+  filterPanel.innerHTML = "";
   panel.innerHTML = `<p class="status">טוען את הממוצעים מ-ESPN...</p>`;
   const request = fetchLast30Cards(seasonId).then((cards) => buildLast30(cards, seasonId));
   rowsPromise = request;
   loadTeams(request);
   request
     .then((rows) => {
-      if (rowsPromise === request) renderRows(rows);
+      if (rowsPromise !== request) return;
+      playerRows = rows;
+      renderFilter();
+      renderRows();
     })
     .catch((error) => {
       if (rowsPromise !== request) return;

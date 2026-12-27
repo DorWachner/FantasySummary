@@ -8,7 +8,7 @@ import { initRoster, openRoster, resetRosters } from "./rosterView.js";
 import { initCompare, setCompareContext, showCompare } from "./compareView.js?v=2";
 import { initMenu } from "./menu.js";
 import { setRankingContext, showRanking } from "./rankingView.js";
-import { setLast30Context, showLast30 } from "./last30View.js";
+import { setLast30Context, showLast30 } from "./last30View.js?v=2";
 import { initWhatsNew, showWhatsNewOnce } from "./whatsNew.js?v=crybaby";
 
 import { setSalesContext, showSales } from "./salesView.js?v=rankings-7";

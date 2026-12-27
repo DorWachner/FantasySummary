@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fantasy Summary</title>
-  <link rel="stylesheet" href="css/styles.css?v=last30-1">
+  <link rel="stylesheet" href="css/styles.css?v=last30-2">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
-  <script src="js/main.js?v=last30-1" type="module"></script>
+  <script src="js/main.js?v=last30-2" type="module"></script>
 </head>
 <body class="is-booting">
   <div class="topbar">
@@ -148,7 +148,10 @@
         <div id="last30-standings" class="card ranking-card" aria-live="polite"></div>
         <p class="hint">שחקני הליגה ששיחקו ב-30 הימים האחרונים, לפי ממוצע נקודות למשחק, וההפרש מהממוצע העונתי שלהם. בטבלת הקבוצות: ממוצע נקודות לערב משחקים, בכל העונה וב-30 הימים האחרונים. "לערב מלא" הוא מה שהקבוצה הייתה צוברת אם 10 השחקנים הטובים שלה היו משחקים כולם באותו ערב, לפי ממוצע 30 הימים שלהם, בלי שחקנים שמוגדרים בחוץ.</p>
         <div class="last30-layout">
-          <div id="last30-content" class="card ranking-card" aria-live="polite"></div>
+          <div>
+            <div id="last30-filter" class="segmented last30-filter" role="group" aria-label="סינון השחקנים לפי קבוצות"></div>
+            <div id="last30-content" class="card ranking-card" aria-live="polite"></div>
+          </div>
           <aside id="last30-teams" class="card ranking-card" aria-label="ממוצעי הקבוצות" aria-live="polite"></aside>
         </div>
       </section>

@@ -51,6 +51,7 @@ public and ESPN allows cross-origin requests, so no login and no server are need
   or by average like the main table. Games and points are summed from ESPN's nightly lineups, live.
 - Every rostered player who played in the last 30 days, sorted by average per game over ESPN's last-30-days split.
 - Each row shows the games played in that time, the season average, and the difference between the two.
+- Team buttons above the players show only the chosen teams, one or more; the rank stays league-wide.
 - Beside it, a table of the teams: average points per night over the season and over the last 30 days.
   A third column sums the last-30-days averages of the team's 10 best players who are not out, as if they
   all played on one night (lineup positions are not checked). Days without NBA games and the night in progress do not count.
