@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fantasy Summary</title>
-  <link rel="stylesheet" href="css/styles.css?v=compare-2">
+  <link rel="stylesheet" href="css/styles.css?v=last30-1">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
-  <script src="js/main.js?v=compare-2" type="module"></script>
+  <script src="js/main.js?v=last30-1" type="module"></script>
 </head>
 <body class="is-booting">
   <div class="topbar">
@@ -24,6 +24,7 @@
       <a href="#kills" data-nav="kills">טבלת הריגות</a>
       <a href="#crybaby" data-nav="crybaby">הבכיין היומי</a>
       <a href="#ranking" data-nav="ranking">דירוג שחקנים</a>
+      <a href="#last30" data-nav="last30">30 הימים האחרונים</a>
       <a href="#compare" data-nav="compare">השוואת שחקנים</a>
   </nav>
   <div class="layout">
@@ -140,6 +141,16 @@
         <div class="sales-heading"><h2>דירוג שחקנים</h2></div>
         <p class="hint">כל השחקנים בסגלים של הליגה, לפי ממוצע נקודות למשחק העונה. הקבוצה היא הקבוצה הנוכחית של השחקן.</p>
         <div id="ranking-content" class="card ranking-card" aria-live="polite"></div>
+      </section>
+      <section id="view-last30" hidden>
+        <div class="sales-heading"><h2>30 הימים האחרונים</h2></div>
+        <p class="hint">הטבלה הכללית של הליגה, רק לפי 30 הימים האחרונים. לחיצה על "נקודות" או "ממוצע למשחק" ממיינת, ולחיצה נוספת הופכת את הכיוון.</p>
+        <div id="last30-standings" class="card ranking-card" aria-live="polite"></div>
+        <p class="hint">שחקני הליגה ששיחקו ב-30 הימים האחרונים, לפי ממוצע נקודות למשחק, וההפרש מהממוצע העונתי שלהם. בטבלת הקבוצות: ממוצע נקודות לערב משחקים, בכל העונה וב-30 הימים האחרונים. "לערב מלא" הוא מה שהקבוצה הייתה צוברת אם 10 השחקנים הטובים שלה היו משחקים כולם באותו ערב, לפי ממוצע 30 הימים שלהם, בלי שחקנים שמוגדרים בחוץ.</p>
+        <div class="last30-layout">
+          <div id="last30-content" class="card ranking-card" aria-live="polite"></div>
+          <aside id="last30-teams" class="card ranking-card" aria-label="ממוצעי הקבוצות" aria-live="polite"></aside>
+        </div>
       </section>
       <section id="view-compare" hidden>
         <div class="sales-heading"><h2>השוואת שחקנים</h2></div>

@@ -45,6 +45,16 @@ public and ESPN allows cross-origin requests, so no login and no server are need
 - Each row shows the draft round and pick (ESPN's `mDraftDetail`) and the player's current team. When
   another team drafted the player, its name appears next to the pick.
 
+**30 הימים האחרונים** (`#last30`)
+
+- The league table over the last 30 days only: games, total points and average per game, sortable by points
+  or by average like the main table. Games and points are summed from ESPN's nightly lineups, live.
+- Every rostered player who played in the last 30 days, sorted by average per game over ESPN's last-30-days split.
+- Each row shows the games played in that time, the season average, and the difference between the two.
+- Beside it, a table of the teams: average points per night over the season and over the last 30 days.
+  A third column sums the last-30-days averages of the team's 10 best players who are not out, as if they
+  all played on one night (lineup positions are not checked). Days without NBA games and the night in progress do not count.
+
 **השוואת שחקנים** (`#compare`)
 
 - One player against another player, a draft round, a fantasy team, or any set of players.
@@ -81,6 +91,7 @@ node scripts/updateHistory.mjs
 | `js/compare.js`, `js/compareView.js` | The player comparison view |
 | `js/menu.js` | The navigation drawer |
 | `js/ranking.js`, `js/rankingView.js` | The player ranking view |
+| `js/last30.js`, `js/last30View.js` | The last-30-days view |
 | `scripts/updateHistory.mjs`, `.github/workflows/update-history.yml` | Daily history job |
 
 ## Team photos

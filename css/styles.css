@@ -732,6 +732,39 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
 .ranking-table .average strong { font-size: 17px; }
 .ranking-table .draft small { display: block; font-size: 12px; }
 .ranking-table .unit { display: none; }
+main:has(#view-last30:not([hidden])) { max-width: 1500px; }
+.last30-layout { display: grid; grid-template-columns: minmax(0, 1fr) 450px; gap: 20px; align-items: start; }
+.last30-teams-table th, .last30-teams-table td { padding-inline: 8px; }
+.last30-teams-table td.fantasy-team { white-space: normal; }
+.last30-teams-table th { white-space: normal; }
+.last30-teams-table small { display: block; font-size: 11px; }
+.last30-teams-table .avatar.small { width: 26px; height: 26px; }
+.last30-teams-table td.fantasy-team { font-size: 14px; }
+.last30-teams-table td.fantasy-team span { margin-inline-start: 6px; }
+:is(.last30-teams-table, .last30-standings-table) td.fantasy-team > span:last-child { max-width: calc(100% - 44px); }
+.last30-teams-table td.number { text-align: right; }
+/* Narrow screens: the short team table goes above the long player list. */
+@media (max-width: 1240px) {
+  .last30-layout { grid-template-columns: minmax(0, 1fr); }
+  #last30-teams { order: -1; }
+}
+.last30-standings-table .rank { width: 32px; }
+@media (max-width: 720px) {
+  .last30-standings-table .wide-only { display: none; }
+  .last30-standings-table th, .last30-standings-table td { padding-inline: 6px; }
+  .last30-standings-table th { white-space: normal; font-size: 13px; }
+  .last30-standings-table .rank { width: 22px; }
+  .last30-standings-table .arrow { width: auto; }
+  .last30-standings-table td.fantasy-team { white-space: normal; font-size: 13px; }
+  :is(.last30-teams-table, .last30-standings-table) td.fantasy-team { overflow-wrap: anywhere; min-width: 118px; }
+  :is(.last30-teams-table, .last30-standings-table) .avatar.small { width: 24px; height: 24px; }
+  :is(.last30-teams-table, .last30-standings-table) td.fantasy-team > span:last-child { max-width: calc(100% - 36px); margin-inline-start: 4px; }
+  .last30-teams-table th { font-size: 12px; }
+  .last30-teams-table td.fantasy-team { font-size: 13px; }
+}
+.last30-table .change { margin-inline-start: 6px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.last30-table .change.up { color: var(--up); }
+.last30-table .change.down { color: var(--down); }
 @media (max-width: 720px) {
   .ranking-table, .ranking-table tbody { display: block; }
   .ranking-table thead { display: none; }
@@ -742,6 +775,7 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
   .ranking-table td.average { text-align: end; }
   .ranking-table .average strong { font-size: 19px; }
   .ranking-table td.draft { grid-area: 2 / 2; font-size: 13px; }
+  .ranking-table td.season-average { grid-area: 2 / 2; font-size: 13px; }
   .ranking-table .draft small { display: inline; margin-inline-start: 4px; }
   .ranking-table td.games-played { grid-area: 2 / 3; text-align: end; font-size: 12px; color: var(--muted); }
   .ranking-table .unit { display: inline; }
